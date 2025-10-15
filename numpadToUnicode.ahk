@@ -2,7 +2,14 @@
 
 numpadUsed := false
 
-; ── 1.  Mark that a Numpad key is currently down ───────────────────────────
+;────────────────────────────────────────────────────────────
+; 1. Prevent CapsLock from toggling capitalization
+;────────────────────────────────────────────────────────────
+*CapsLock::Return        ; disable CapsLock toggle completely
+
+;────────────────────────────────────────────────────────────
+; 2. Numpad flag for logic tracking
+;────────────────────────────────────────────────────────────
 #HotIf GetKeyState("CapsLock", "P")          ; only fire while CapsLock is held
 
 Numpad0::
@@ -16,34 +23,38 @@ Numpad7::
 Numpad8::
 Numpad9::
 {
-    global numpadUsed := true                    ; flag: "a numpad key was pressed"
-    SetTimer(ClearFlag, -10)                     ; clear flag when key goes up
+    global numpadUsed := true
+    SetTimer(ClearFlag, -10)
 }
-
 #HotIf
 
 ClearFlag() {
     global numpadUsed := false
 }
 
-; ── 2.  Send the wanted symbol (and keep CapsLock state) ──────────────────
+;────────────────────────────────────────────────────────────
+; 3. Custom combos with CapsLock as a modifier
+;────────────────────────────────────────────────────────────
 CapsLock & Numpad6::Send "{→}"
 CapsLock & Numpad4::Send "{←}"
 CapsLock & Numpad2::Send "{↓}"
 CapsLock & Numpad8::Send "{↑}"
-CapsLock & Numpad9::Send "{✅}"
-CapsLock & Numpad7::Send "{❌}"
-CapsLock & Numpad1::Send "{⁄}"
+CapsLock & Numpad9::Send "✅"
+CapsLock & Numpad7::Send "❌"
+CapsLock & Numpad1::Send "⁄"
 CapsLock & -::Send "—"
 CapsLock & NumpadSub::Send "—"
 
-; ── 3.  Let CapsLock toggle only if no Numpad key was used ────────────────
-~CapsLock Up::
-{
-    if (!numpadUsed)                      ; nothing interfered
-        Send "{Blind}{CapsLock}"          ; toggle the LED
-}
+;────────────────────────────────────────────────────────────
+; 4. Remove CapsLock toggle behavior entirely
+;────────────────────────────────────────────────────────────
+; We no longer allow CapsLock Up to toggle anything.
+; Just ignore release events.
+;────────────────────────────────────────────────────────────
 
+;────────────────────────────────────────────────────────────
+; 5. Your existing NumpadDot combos remain intact
+;────────────────────────────────────────────────────────────
 NumpadDot & Numpad9::SendText "➕"
 NumpadDot & Numpad7::SendText "➖"
 NumpadDot & Numpad8::SendText "🌴"
