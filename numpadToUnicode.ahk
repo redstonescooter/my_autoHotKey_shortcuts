@@ -1,16 +1,21 @@
 ﻿#Requires AutoHotkey v2.0
 
+;────────────────────────────────────────────
+; 1. Disable CapsLock toggle, make it pure modifier
+;────────────────────────────────────────────
+*CapsLock::Return   ; prevent system CapsLock from toggling
+
+;────────────────────────────────────────────
+; 2. Make SeekForward toggle CapsLock instead
+;────────────────────────────────────────────
+Media_Next::Send "{CapsLock}"
+
+;────────────────────────────────────────────
+; 3. Numpad flag tracking (your original logic)
+;────────────────────────────────────────────
 numpadUsed := false
 
-;────────────────────────────────────────────────────────────
-; 1. Prevent CapsLock from toggling capitalization
-;────────────────────────────────────────────────────────────
-*CapsLock::Return        ; disable CapsLock toggle completely
-
-;────────────────────────────────────────────────────────────
-; 2. Numpad flag for logic tracking
-;────────────────────────────────────────────────────────────
-#HotIf GetKeyState("CapsLock", "P")          ; only fire while CapsLock is held
+#HotIf GetKeyState("CapsLock", "P")  ; only fire while CapsLock is held
 
 Numpad0::
 Numpad1::
@@ -32,9 +37,9 @@ ClearFlag() {
     global numpadUsed := false
 }
 
-;────────────────────────────────────────────────────────────
-; 3. Custom combos with CapsLock as a modifier
-;────────────────────────────────────────────────────────────
+;────────────────────────────────────────────
+; 4. Your custom CapsLock shortcuts
+;────────────────────────────────────────────
 CapsLock & Numpad6::Send "{→}"
 CapsLock & Numpad4::Send "{←}"
 CapsLock & Numpad2::Send "{↓}"
@@ -45,16 +50,9 @@ CapsLock & Numpad1::Send "⁄"
 CapsLock & -::Send "—"
 CapsLock & NumpadSub::Send "—"
 
-;────────────────────────────────────────────────────────────
-; 4. Remove CapsLock toggle behavior entirely
-;────────────────────────────────────────────────────────────
-; We no longer allow CapsLock Up to toggle anything.
-; Just ignore release events.
-;────────────────────────────────────────────────────────────
-
-;────────────────────────────────────────────────────────────
-; 5. Your existing NumpadDot combos remain intact
-;────────────────────────────────────────────────────────────
+;────────────────────────────────────────────
+; 5. Your existing NumpadDot shortcuts
+;────────────────────────────────────────────
 NumpadDot & Numpad9::SendText "➕"
 NumpadDot & Numpad7::SendText "➖"
 NumpadDot & Numpad8::SendText "🌴"

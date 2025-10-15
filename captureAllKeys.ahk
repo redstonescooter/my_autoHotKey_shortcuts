@@ -1,15 +1,12 @@
 #Requires AutoHotkey v2
 
 ih := InputHook()
-ih.KeyOpt("{All}", "N")   ; Notify on every key-down
+ih.KeyOpt("{All}", "E")   ; treat every key as an end-key
 ih.Start()
 
 ToolTip "Press any key..."
-ih.Wait()                 ; Wait until a key is pressed
+ih.Wait()
 ToolTip
 
-keyVK := ih.EndKey.VK     ; Virtual key code
-keySC := ih.EndKey.SC     ; Scan code
-
-keyName := GetKeyName(Format("vk{:x}sc{:x}", keyVK, keySC))
+keyName := ih.EndKey      ; <-- already the AutoHotkey name
 MsgBox "You pressed: " keyName
