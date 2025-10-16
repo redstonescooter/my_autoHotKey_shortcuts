@@ -4,40 +4,80 @@
 ; -------------------------
 ; PART 1: Make RAlt send Ctrl
 ; -------------------------
-RAlt::LControl
+RAlt::LAlt
+RShift::LShift
 
-; Basic character shortcuts (CapsLock + key)
-CapsLock & q::Send "_"
-CapsLock & w::Send "#"
-CapsLock & e::Send "&"
-CapsLock & r::Send "*"
+; Basic character shortcuts (LAlt + key)
+LAlt & q::Send "_"
+LAlt & w::Send "#"
+LAlt & e::Send "&"
+LAlt & r::Send "*"
 
-; Arrow navigation (CapsLock + key)
-CapsLock & l::Send "{Right}"
-CapsLock & j::Send "{Left}"
-CapsLock & i::Send "{Up}"
-CapsLock & k::Send "{Down}"
+; Arrow navigation with all modifier combinations using GetKeyState
+LAlt & l:: {
+    ctrl := GetKeyState("LControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+    
+    if (ctrl && shift)
+        Send "^+{Right}"
+    else if ctrl
+        Send "^{Right}"
+    else if shift
+        Send "+{Right}"
+    else if alt
+        Send "!{Right}"
+    else
+        Send "{Right}"
+}
 
-; Shift + arrow navigation (CapsLock + Shift + key)
-#HotIf GetKeyState("CapsLock","P") && GetKeyState("LShift","P")
-l::Send "+{Right}"
-j::Send "+{Left}"
-i::Send "+{Up}"
-k::Send "+{Down}"
-#HotIf
+LAlt & j:: {
+    ctrl := GetKeyState("LControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+    
+    if (ctrl && shift)
+        Send "^+{Left}"
+    else if ctrl
+        Send "^{Left}"
+    else if shift
+        Send "+{Left}"
+    else if alt
+        Send "!{Left}"
+    else
+        Send "{Left}"
+}
 
-; Ctrl + arrow navigation (CapsLock + Ctrl + key)
-#HotIf GetKeyState("CapsLock", "P") && GetKeyState("LControl", "P")
-l::Send "^{Right}"
-j::Send "^{Left}"
-i::Send "^{Up}"
-k::Send "^{Down}"
-#HotIf
+LAlt & i:: {
+    ctrl := GetKeyState("LControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+    
+    if (ctrl && shift)
+        Send "^+{Up}"
+    else if ctrl
+        Send "^{Up}"
+    else if shift
+        Send "+{Up}"
+    else if alt
+        Send "!{Up}"
+    else
+        Send "{Up}"
+}
 
-; Ctrl + Shift + arrow navigation (CapsLock + Ctrl + Shift + key)
-#HotIf GetKeyState("CapsLock", "P") && GetKeyState("LControl", "P") && GetKeyState("LShift", "P")
-l::Send "^+{Right}"
-j::Send "^+{Left}"
-i::Send "^+{Up}"
-k::Send "^+{Down}"
-#HotIf
+LAlt & k:: {
+    ctrl := GetKeyState("LControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+    
+    if (ctrl && shift)
+        Send "^+{Down}"
+    else if ctrl
+        Send "^{Down}"
+    else if shift
+        Send "+{Down}"
+    else if alt
+        Send "!{Down}"
+    else
+        Send "{Down}"
+}

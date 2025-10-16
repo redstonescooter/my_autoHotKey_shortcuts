@@ -10,7 +10,7 @@ SetCapsLockState "AlwaysOff"
 ; -------------------------
 ; 1) Make Media_Next toggle CapsLock
 ; -------------------------
-Media_Next::
+LAlt & Media_Next::
 {
     ; Toggle the CapsLock state
     currentState := GetKeyState("CapsLock", "T")
