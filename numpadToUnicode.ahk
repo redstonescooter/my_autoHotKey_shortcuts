@@ -1,22 +1,39 @@
 ﻿#Requires AutoHotkey v2.0
+#SingleInstance Force
 
-;────────────────────────────────────────────
-; 1. Disable CapsLock toggle, make it pure modifier
-;────────────────────────────────────────────
-*CapsLock::Return   ; prevent system CapsLock from toggling
+; -------------------------
+; INITIALIZATION
+; -------------------------
+; Ensure CapsLock starts in the OFF state
+SetCapsLockState "AlwaysOff"
 
-;────────────────────────────────────────────
-; 2. Make SeekForward toggle CapsLock instead
-;────────────────────────────────────────────
-Media_Next::Send "{CapsLock}"
+; -------------------------
+; 1) Make Media_Next toggle CapsLock
+; -------------------------
+Media_Next::
+{
+    ; Toggle the CapsLock state
+    currentState := GetKeyState("CapsLock", "T")
+    if (currentState)
+        SetCapsLockState "Off"
+    else
+        SetCapsLockState "On"
+}
 
-;────────────────────────────────────────────
-; 3. Numpad flag tracking (your original logic)
-;────────────────────────────────────────────
-numpadUsed := false
+; -------------------------
+; 2) Make CapsLock a pure modifier (never toggle)
+; -------------------------
+; This sends a virtual key that doesn't do anything visible
+; but allows CapsLock to be detected as "physically pressed"
+*CapsLock::Send "{Blind}{vk07}"
 
-#HotIf GetKeyState("CapsLock", "P")  ; only fire while CapsLock is held
+; -------------------------
+; 3) CapsLock-based hotkeys
+; -------------------------
+; Use #HotIf to define hotkeys that only work when CapsLock is physically held
+#HotIf GetKeyState("CapsLock", "P")
 
+; Example: Numpad tracking (your original code)
 Numpad0::
 Numpad1::
 Numpad2::
@@ -29,30 +46,47 @@ Numpad8::
 Numpad9::
 {
     global numpadUsed := true
-    SetTimer(ClearFlag, -10)
+    SetTimer ClearFlag, -10
 }
+
+; Add your other CapsLock + key combinations here
+; For example:
+; h::Send "{Left}"
+; j::Send "{Down}"
+; k::Send "{Up}"
+; l::Send "{Right}"
+
 #HotIf
 
-ClearFlag() {
+; -------------------------
+; 4) Helper function for numpad tracking
+; -------------------------
+ClearFlag()
+{
     global numpadUsed := false
 }
 
-;────────────────────────────────────────────
-; 4. Your custom CapsLock shortcuts
-;────────────────────────────────────────────
-CapsLock & Numpad6::Send "{→}"
-CapsLock & Numpad4::Send "{←}"
-CapsLock & Numpad2::Send "{↓}"
-CapsLock & Numpad8::Send "{↑}"
-CapsLock & Numpad9::Send "✅"
-CapsLock & Numpad7::Send "❌"
-CapsLock & Numpad1::Send "⁄"
-CapsLock & -::Send "—"
-CapsLock & NumpadSub::Send "—"
+; Global variable for tracking
+global numpadUsed := false
 
-;────────────────────────────────────────────
-; 5. Your existing NumpadDot shortcuts
-;────────────────────────────────────────────
+
+; -------------------------
+; CapsLock + Numpad combos — send LITERAL text
+; -------------------------
+CapsLock & Numpad6::SendText "→"
+CapsLock & Numpad4::SendText "←"
+CapsLock & Numpad2::SendText "↓"
+CapsLock & Numpad8::SendText "↑"
+
+CapsLock & Numpad9::SendText "✅"
+CapsLock & Numpad7::SendText "❌"
+CapsLock & Numpad1::SendText "⁄"
+CapsLock & -::SendText "—"
+CapsLock & NumpadSub::SendText "—"
+
+; -------------------------
+; NumpadDot combos (unchanged)
+; -------------------------
 NumpadDot & Numpad9::SendText "➕"
 NumpadDot & Numpad7::SendText "➖"
 NumpadDot & Numpad8::SendText "🌴"
