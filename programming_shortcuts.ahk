@@ -81,3 +81,19 @@ LAlt & k:: {
     else
         Send "{Down}"
 }
+
+LAlt & h:: {
+    ctrl := GetKeyState("LControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+    
+        Send "{NumpadHome}"
+}
+
+LAlt & n:: {
+    ctrl := GetKeyState("LControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+    
+        Send "{NumpadEnd}"
+}
