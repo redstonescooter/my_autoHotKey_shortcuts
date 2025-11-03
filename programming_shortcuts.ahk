@@ -53,7 +53,9 @@ LAlt & i:: {
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
     
-    if (ctrl && shift)
+    if (ctrl && shift && alt)
+        Send "!^+{Up}"
+    else if(ctrl && shift)
         Send "^+{Up}"
     else if ctrl
         Send "^{Up}"
@@ -70,7 +72,9 @@ LAlt & k:: {
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
     
-    if (ctrl && shift)
+    if (ctrl && shift && alt)
+        Send "!^+{Down}"
+    else if (ctrl && shift)
         Send "^+{Down}"
     else if ctrl
         Send "^{Down}"
