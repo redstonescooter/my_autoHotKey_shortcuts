@@ -15,7 +15,7 @@ LAlt & r::Send "*"
 
 ; Arrow navigation with all modifier combinations using GetKeyState
 LAlt & l:: {
-    ctrl := GetKeyState("LControl", "P")
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
     
@@ -32,7 +32,7 @@ LAlt & l:: {
 }
 
 LAlt & j:: {
-    ctrl := GetKeyState("LControl", "P")
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
     
@@ -49,7 +49,7 @@ LAlt & j:: {
 }
 
 LAlt & i:: {
-    ctrl := GetKeyState("LControl", "P")
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
     
@@ -68,7 +68,7 @@ LAlt & i:: {
 }
 
 LAlt & k:: {
-    ctrl := GetKeyState("LControl", "P")
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
     
@@ -87,7 +87,7 @@ LAlt & k:: {
 }
 
 LAlt & h:: {
-    ctrl := GetKeyState("LControl", "P")
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
       if (ctrl && shift)
@@ -103,7 +103,7 @@ LAlt & h:: {
 }
 
 LAlt & n:: {
-    ctrl := GetKeyState("LControl", "P")
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
     shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
     alt:= GetKeyState("RAlt", "p")
       if (ctrl && shift)
@@ -116,4 +116,36 @@ LAlt & n:: {
           Send "!{End}"
       else
           Send "{End}"
+}
+
+LAlt & f:: {
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+      if (ctrl && shift)
+          Send "^+{PgUp}"
+      else if ctrl
+          Send "^{PgUp}"
+      else if shift
+          Send "+{PgUp}"
+      else if alt
+          Send "!{PgUp}"
+      else
+          Send "{PgUp}"
+}
+
+LAlt & v:: {
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+      if (ctrl && shift)
+          Send "^+{PgDn}"
+      else if ctrl
+          Send "^{PgDn}"
+      else if shift
+          Send "+{PgDn}"
+      else if alt
+          Send "!{PgDn}"
+      else
+          Send "{PgDn}"
 }
