@@ -149,3 +149,53 @@ LAlt & v:: {
       else
           Send "{PgDn}"
 }
+
+LAlt & m:: {
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+      if (ctrl && shift)
+          Send "^+{=}"
+      else if ctrl
+          Send "^{=}"
+      else if shift
+          Send "+{=}"
+      else if alt
+          Send "!{=}"
+      else
+          Send "{=}"
+}
+
+
+LAlt & ,:: {
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+      if (ctrl && shift)
+          Send "^+{+}"
+      else if ctrl
+          Send "^{+}"
+      else if shift
+          Send "+{+}"
+      else if alt
+          Send "!{+}"
+      else
+          Send "{+}"
+}
+
+
+LAlt & .:: {
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+      if (ctrl && shift)
+          Send "^+{-}"
+      else if ctrl
+          Send "^{-}"
+      else if shift
+          Send "+{-}"
+      else if alt
+          Send "!{-}"
+      else
+          Send "{-}"
+}
