@@ -199,3 +199,69 @@ LAlt & .:: {
       else
           Send "{-}"
 }
+
+
+LAlt & o:: {
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+      if (ctrl && shift)
+          Send ""
+      else if ctrl
+          Send ""
+      else if shift
+          Send "{{}"
+      else if alt
+          Send ""
+      else
+          Send "{[}"
+}
+
+LAlt & p:: {
+    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+    alt:= GetKeyState("RAlt", "p")
+      if (ctrl && shift)
+          Send ""
+      else if ctrl
+          Send ""
+      else if shift
+          Send "{}}"
+      else if alt
+          Send ""
+      else
+          Send "{]}"
+}
+
+;LAlt & r:: {
+;    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+;    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+;    alt:= GetKeyState("RAlt", "p")
+;      if (ctrl && shift)
+;          Send ""
+;      else if ctrl
+;          Send ""
+;      else if shift
+;          Send ""
+;      else if alt
+;          Send ""
+;      else
+;          Send "{}}"
+;}
+;
+;
+;LAlt & e:: {
+;    ctrl := GetKeyState("LControl", "P") || GetKeyState("RControl", "P")
+;    shift := GetKeyState("LShift", "P") || GetKeyState("RShift", "P")
+;    alt:= GetKeyState("RAlt", "p")
+;      if (ctrl && shift)
+;          Send ""
+;      else if ctrl
+;          Send ""
+;      else if shift
+;          Send ""
+;      else if alt
+;          Send ""
+;      else
+;          Send "{{}"
+;}
