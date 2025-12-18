@@ -9,7 +9,7 @@ RShift::LShift
 
 ; Basic character shortcuts (LAlt + key)
 LAlt & q::Send "_"
-LAlt & w::Send "#"
+LAlt & w::Send "####"
 LAlt & e::Send "&"
 LAlt & r::Send "*"
 
