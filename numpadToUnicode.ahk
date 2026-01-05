@@ -70,9 +70,12 @@ ClearFlag()
 global numpadUsed := false
 
 
-; -------------------------
-; CapsLock + Numpad combos — send LITERAL text
-; -------------------------
+; =========================
+; CapsLock layer (no LAlt)
+; =========================
+
+#HotIf !GetKeyState("LAlt", "P")   ; Only active when LAlt is NOT held
+
 CapsLock & Numpad6::SendText "→"
 CapsLock & Numpad4::SendText "←"
 CapsLock & Numpad2::SendText "↓"
@@ -80,23 +83,32 @@ CapsLock & Numpad8::SendText "↑"
 
 CapsLock & Numpad9::SendText "✅"
 CapsLock & Numpad7::SendText "❌"
+
 CapsLock & Numpad1::SendText "⁄"
-CapsLock & -::SendText "—"
+CapsLock & Numpad3::SendText "‖"
+
 CapsLock & NumpadSub::SendText "—"
+CapsLock & -::SendText "—"
 
-; -------------------------
-; NumpadDot combos (unchanged)
-; -------------------------
-NumpadDot & Numpad9::SendText "➕"
-NumpadDot & Numpad7::SendText "➖"
-NumpadDot & Numpad8::SendText "🌴"
+#HotIf   ; End of CapsLock-only layer
 
-NumpadDot & Numpad4::SendText "🟢"
-NumpadDot & Numpad5::SendText "🟡"
-NumpadDot & Numpad6::SendText "🔴"
 
-NumpadDot & Numpad1::SendText "📌"
-NumpadDot & Numpad2::SendText "🚦"
-NumpadDot & Numpad3::SendText "💡"
+; ====================================
+; LAlt + CapsLock layer (LAlt held)
+; ====================================
 
-NumpadDot Up::Send "{NumpadDot}"
+#HotIf GetKeyState("LAlt", "P")    ; Only active when LAlt IS held
+
+CapsLock & Numpad9::SendText "➕"
+CapsLock & Numpad7::SendText "➖"
+CapsLock & Numpad8::SendText "☯️"
+
+CapsLock & Numpad4::SendText "🟢"
+CapsLock & Numpad5::SendText "🟡"
+CapsLock & Numpad6::SendText "🔴"
+
+CapsLock & Numpad1::SendText "📌"
+CapsLock & Numpad2::SendText "⁉️"
+CapsLock & Numpad3::SendText "💡"
+
+#HotIf   ; End of LAlt+CapsLock layer
